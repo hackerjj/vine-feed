@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vine Feed</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1d24;--ink:#e8eaee;--muted:#8b93a1;--green:#1fa463;--red:#d64545;--line:#2a2e38;--accent:#f0a030}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:12px 12px 70px;max-width:640px;margin-inline:auto}
+.ico{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;margin-right:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h1{font-size:18px;margin:0}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red)}
+.row{display:flex;gap:8px;align-items:center}
+#settings{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+#settings[hidden]{display:none}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.badge{border-radius:8px;padding:10px;margin-bottom:10px;font-size:14px}
+.badge.ok{background:rgba(31,164,99,.15);border:1px solid var(--green)}
+.badge.bad{background:rgba(214,69,69,.15);border:1px solid var(--red)}
+.msg{color:var(--muted);padding:14px;text-align:center}
+.msg.err{color:var(--red)}
+.counts{color:var(--muted);font-size:13px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}
+.card h3{font-size:15px;margin:0 0 4px}
+.meta{color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;margin-left:4px}
+.card .row{justify-content:space-between;margin-top:8px}
+a.pedir{background:var(--green);color:#fff;text-decoration:none;border-radius:8px;padding:8px 18px;font-weight:600}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+.ver{display:block;margin:20px auto 0;background:none;border:0;color:#7d8590;font:10px ui-monospace,Menlo,monospace;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.ver:hover{color:var(--ink)}
+.vh-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+.vh-backdrop.open{display:flex}
+.vh-modal{background:var(--card);border-radius:12px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.vh-head{background:var(--green);padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;color:#fff}
+.vh-head h2{margin:0;font-size:16px}
+.vh-head p{margin:2px 0 0;font-size:12px;opacity:.9}
+.vh-x{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.vh-body{padding:14px;overflow:auto}
+.vh-entry{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.vh-entry:last-child{border:0}
+.vh-pill{background:var(--green);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.vh-date{color:var(--muted);font-size:12px;margin-left:6px}
+.vh-cur{color:var(--green);font-size:12px;margin-left:6px}
+.vh-entry ul{list-style:none;padding:0;margin:8px 0 0}
+.vh-entry li{display:flex;gap:6px;font-size:14px;margin:4px 0}
+.vh-chk{width:14px;height:14px;flex:none;margin-top:3px;color:var(--green)}
+.vh-foot{padding:10px 14px;border-top:1px solid var(--line);text-align:right}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vine Feed</h1>
+  <div class="row">
+    <button class="btn" id="btn-refresh" type="button" aria-label="Actualizar">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></svg>Actualizar
+    </button>
+    <button class="btn" id="btn-gear" type="button" aria-label="Ajustes">
+      <svg class="ico" style="margin:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<section id="settings" hidden>
+  <strong>Ajustes</strong>
+  <label for="cfg-url">URL del feed (Apps Script /exec)</label>
+  <input id="cfg-url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec">
+  <label for="cfg-key">Clave de lectura</label>
+  <input id="cfg-key" type="password" autocomplete="off" placeholder="Clave de lectura">
+  <div class="row" style="margin-top:12px">
+    <button class="btn primary" id="cfg-save" type="button">Guardar</button>
+    <button class="btn danger" id="cfg-forget" type="button">Olvidar</button>
+  </div>
+</section>
+
+<div id="status"></div>
+<div id="counts" class="counts"></div>
+<div id="products"></div>
+<details id="gone-wrap" hidden>
+  <summary>Se nos fueron</summary>
+  <div id="gone"></div>
+</details>
+
+<button class="ver" id="ver-btn" type="button" title="Ver historial de versiones">v1.0.0 — build 2026-12-19</button>
+
+<div class="vh-backdrop" id="vh-backdrop" aria-hidden="true">
+  <div class="vh-modal" role="dialog" aria-modal="true" aria-labelledby="vh-title">
+    <div class="vh-head">
+      <div>
+        <h2 id="vh-title">Historial de versiones</h2>
+        <p>Versión actual 1.0.0 — 2026-12-19</p>
+      </div>
+      <button class="vh-x" id="vh-x" type="button" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="vh-body">
+      <div class="vh-entry">
+        <span class="vh-pill">v1.0.0</span><span class="vh-date">19 dic 2026 · 19:03</span><span class="vh-cur">actual</span>
+        <ul>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Página móvil del feed con productos detectados y botón Pedir.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Panel de ajustes para la URL del feed y la clave de lectura.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Sección "Se nos fueron" con los productos que desaparecieron.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Indicador de frescura que avisa si el monitor puede estar detenido.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Control de versiones con historial.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="vh-foot"><button class="btn" id="vh-close" type="button">Cerrar</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var LS_KEY = 'vine_feed_cfg';
+  var STALE_MS = 4 * 60 * 1000;
+  var REFRESH_MS = 45 * 1000;
+  var QUEUES = { encore: 'Vendimia', potluck: 'Para ti', last_chance: 'Última oportunidad' };
+  var $ = function (id) { return document.getElementById(id); };
+  var loading = false;
+  var timer = null;
+
+  var ICON_WARN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
+  var ICON_OK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toMs(v) {
+    if (v == null) return NaN;
+    if (typeof v === 'number') return v;
+    var n = Number(v);
+    return isFinite(n) && String(v).trim() !== '' ? n : Date.parse(v);
+  }
+  function fmtDur(ms) {
+    if (!isFinite(ms) || ms < 0) return 'un momento';
+    var s = Math.round(ms / 1000);
+    if (s < 60) return s + ' s';
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + ' min';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + ' h ' + (m % 60) + ' min';
+    return Math.floor(h / 24) + ' d';
+  }
+  function getCfg() {
+    try { var c = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); return c && c.url && c.key ? c : null; }
+    catch (e) { return null; }
+  }
+  function setStatus(html, cls) {
+    $('status').innerHTML = html ? '<div class="' + cls + '">' + html + '</div>' : '';
+  }
+  function showSettings(show) {
+    $('settings').hidden = !show;
+    if (show) {
+      var c = getCfg();
+      $('cfg-url').value = c ? c.url : '';
+      $('cfg-key').value = c ? c.key : '';
+    }
+  }
+  function clearData() {
+    $('counts').textContent = '';
+    $('products').innerHTML = '';
+    $('gone').innerHTML = '';
+    $('gone-wrap').hidden = true;
+  }
+
+  function render(feed, serverTime) {
+    var now = Date.now();
+    var pub = Date.parse(feed.publishedAt);
+    var age = now - pub;
+    var html = '';
+    if (!isFinite(age) || age > STALE_MS) {
+      html = ICON_WARN + 'Sin actualización reciente — el monitor puede estar detenido o la Mac apagada (último dato hace ' + fmtDur(age) + ')';
+      if (feed.monitorActive === false) html += '<br>El monitor reportó que estaba detenido.';
+      setStatus(html, 'badge bad');
+    } else {
+      html = ICON_OK + 'Actualizado hace ' + fmtDur(age);
+      if (feed.monitorActive === false) {
+        setStatus(ICON_WARN + 'El monitor reportó que está detenido (último dato hace ' + fmtDur(age) + ')', 'badge bad');
+      } else {
+        setStatus(html, 'badge ok');
+      }
+    }
+    var c = feed.counts || {};
+    $('counts').textContent = 'Actuales: ' + (c.current != null ? c.current : (feed.products || []).length) +
+      ' · Se fueron: ' + (c.gone != null ? c.gone : (feed.gone || []).length);
+
+    var prods = feed.products || [];
+    $('products').innerHTML = prods.length ? prods.map(function (p) {
+      var q = QUEUES[p.queue] || p.queue || '';
+      var seen = toMs(p.firstSeenAt);
+      var price = p.price != null && p.price !== '' ? esc(p.price) : (p.priceNum != null ? '$' + esc(p.priceNum) : '');
+      return '<div class="card"><h3>' + esc(p.title) + '</h3>' +
+        '<div class="meta">' + price + ' MXN' + (q ? '<span class="tag">' + esc(q) + '</span>' : '') +
+        ' · detectado hace ' + fmtDur(now - seen) + '</div>' +
+        '<div class="row"><span></span><a class="pedir" target="_blank" rel="noopener" href="' + esc(p.searchUrl) + '">Pedir</a></div></div>';
+    }).join('') : '<div class="msg">No hay productos actuales.</div>';
+
+    var gone = feed.gone || [];
+    $('gone-wrap').hidden = !gone.length;
+    $('gone').innerHTML = gone.map(function (g) {
+      var q = QUEUES[g.queue] || g.queue || '';
+      var dur = g.goneApprox ? 'ya no estaba al revisar' : (g.lastedMs != null ? 'duró ~' + fmtDur(g.lastedMs) : 'ya no estaba al revisar');
+      var price = g.price != null && g.price !== '' ? esc(g.price) : (g.priceNum != null ? '$' + esc(g.priceNum) : '');
+      return '<div class="card"><h3>' + esc(g.title) + '</h3><div class="meta">' + price + ' MXN' +
+        (q ? '<span class="tag">' + esc(q) + '</span>' : '') + ' · ' + dur + '</div></div>';
+    }).join('');
+  }
+
+  async function load() {
+    var cfg = getCfg();
+    if (!cfg) { showSettings(true); return; }
+    if (loading) return;
+    loading = true;
+    try {
+      var res = await fetch(cfg.url + (cfg.url.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(cfg.key));
+      var data = await res.json();
+      if (!data || data.ok === false) {
+        clearData();
+        setStatus(ICON_WARN + (data && data.error === 'forbidden' ? 'Acceso denegado: revisa la clave de lectura' : 'No se pudo leer el feed'), 'badge bad');
+      } else if (!data.feed) {
+        clearData();
+        setStatus('Aún no hay datos publicados', 'msg');
+      } else {
+        render(data.feed, data.serverTime);
+      }
+    } catch (e) {
+      clearData();
+      setStatus(ICON_WARN + 'No se pudo contactar el feed (revisa la URL o tu conexión)', 'badge bad');
+    } finally {
+      loading = false;
+    }
+  }
+
+  function startTimer() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(load, REFRESH_MS);
+  }
+
+  $('btn-gear').addEventListener('click', function () { showSettings($('settings').hidden); });
+  $('btn-refresh').addEventListener('click', load);
+  $('cfg-save').addEventListener('click', function () {
+    var url = $('cfg-url').value.trim(), key = $('cfg-key').value.trim();
+    if (!url || !key) { setStatus('Escribe la URL y la clave de lectura', 'msg err'); return; }
+    localStorage.setItem(LS_KEY, JSON.stringify({ url: url, key: key }));
+    showSettings(false);
+    setStatus('', '');
+    load();
+  });
+  $('cfg-forget').addEventListener('click', function () {
+    localStorage.removeItem(LS_KEY);
+    clearData();
+    $('cfg-url').value = '';
+    $('cfg-key').value = '';
+    setStatus('Configuración borrada', 'msg');
+    showSettings(true);
+  });
+
+  // Historial de versiones
+  var backdrop = $('vh-backdrop'), verBtn = $('ver-btn');
+  function openVh() { backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); $('vh-close').focus(); }
+  function closeVh() { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); verBtn.focus(); }
+  verBtn.addEventListener('click', openVh);
+  $('vh-x').addEventListener('click', closeVh);
+  $('vh-close').addEventListener('click', closeVh);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeVh(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) closeVh();
+  });
+
+  if (getCfg()) { load(); } else { showSettings(true); }
+  startTimer();
+})();
+</script>
+</body>
+</html>
