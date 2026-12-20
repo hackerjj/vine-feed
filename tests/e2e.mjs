@@ -217,12 +217,12 @@ try {
     await page.click('#tab-list');
   });
 
-  await check('10 modal del historial abre, muestra v1.1.0 y Escape cierra', async () => {
-    assert((await page.locator('#ver-btn').innerText()).startsWith('v1.1.0 — build '), 'texto de versión');
+  await check('10 modal del historial abre, muestra v1.2.0 y Escape cierra', async () => {
+    assert((await page.locator('#ver-btn').innerText()).startsWith('v1.2.0 — build '), 'texto de versión');
     await page.click('#ver-btn');
     await page.waitForSelector('#vh-backdrop.open');
     assert((await page.locator('#vh-title').innerText()).includes('Historial de versiones'), 'título');
-    assert((await page.locator('.vh-body').innerText()).includes('v1.1.0'), 'entrada v1.1.0');
+    assert((await page.locator('.vh-body').innerText()).includes('v1.2.0'), 'entrada v1.2.0');
     await page.keyboard.press('Escape');
     await page.waitForSelector('#vh-backdrop:not(.open)', { state: 'attached' });
   });

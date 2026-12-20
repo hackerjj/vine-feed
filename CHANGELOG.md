@@ -1,4 +1,13 @@
 # Historial de versiones
+## v1.2.0 — 20 dic 2026 · 03:22
+### Agregado
+- Logo nuevo (hoja de Vine sobre un radar) en el encabezado.
+- Favicon (SVG e ICO), ícono de pantalla de inicio para iPhone y `manifest.webmanifest` para instalarla como app.
+### Cambiado
+- Diseño renovado: fondo con brillo verde, encabezado fijo con desenfoque, tarjetas de vidrio, pestañas tipo interruptor, contadores con color y botón Pedir con degradado.
+- Fotos de producto sobre fondo blanco.
+### Corregido
+- Sin correcciones.
 ## v1.1.0 — 20 dic 2026 · 03:01
 ### Agregado
 - Mismo frontend que la consola de Vine Pro: todos los productos con foto, tira del radar (8), contadores (total, nuevos, radar, favoritos, mayor precio) y "Mostrando X de Y".
