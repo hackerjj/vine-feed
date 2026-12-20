@@ -1,4 +1,11 @@
 # Historial de versiones
+## v1.0.1 — 20 dic 2026 · 01:42
+### Agregado
+- Link personal con la URL y la clave de lectura dentro del # (`#u=...&k=...`): abre el feed sin escribir nada y en cualquier dispositivo. La parte del # no se manda a ningún servidor.
+### Cambiado
+- El botón Olvidar también limpia el # de la barra.
+### Corregido
+- Sin correcciones.
 
 ## v1.0.0 — 19 dic 2026 · 19:03
 

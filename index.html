@@ -88,20 +88,26 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
   <div id="gone"></div>
 </details>
 
-<button class="ver" id="ver-btn" type="button" title="Ver historial de versiones">v1.0.0 — build 2026-12-19</button>
+<button class="ver" id="ver-btn" type="button" title="Ver historial de versiones">v1.0.1 — build 2026-12-20</button>
 
 <div class="vh-backdrop" id="vh-backdrop" aria-hidden="true">
   <div class="vh-modal" role="dialog" aria-modal="true" aria-labelledby="vh-title">
     <div class="vh-head">
       <div>
         <h2 id="vh-title">Historial de versiones</h2>
-        <p>Versión actual 1.0.0 — 2026-12-19</p>
+        <p>Versión actual 1.0.1 — 2026-12-20</p>
       </div>
       <button class="vh-x" id="vh-x" type="button" aria-label="Cerrar">&times;</button>
     </div>
     <div class="vh-body">
       <div class="vh-entry">
-        <span class="vh-pill">v1.0.0</span><span class="vh-date">19 dic 2026 · 19:03</span><span class="vh-cur">actual</span>
+        <span class="vh-pill">v1.0.1</span><span class="vh-date">20 dic 2026 · 01:42</span><span class="vh-cur">actual</span>
+        <ul>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Link personal con la URL y la clave dentro del #: abre el feed sin escribir nada y en cualquier dispositivo.</li>
+        </ul>
+      </div>
+      <div class="vh-entry">
+        <span class="vh-pill">v1.0.0</span><span class="vh-date">19 dic 2026 · 19:03</span>
         <ul>
           <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Página móvil del feed con productos detectados y botón Pedir.</li>
           <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Panel de ajustes para la URL del feed y la clave de lectura.</li>
@@ -150,7 +156,19 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     if (h < 24) return h + ' h ' + (m % 60) + ' min';
     return Math.floor(h / 24) + ' d';
   }
+  // Link personal: https://.../vine-feed/#u=<URL>&k=<CLAVE>. La parte del # no se
+  // manda a ningún servidor. Con ese link el feed abre sin escribir nada, en
+  // cualquier dispositivo. Se conserva en la barra para que el link siga sirviendo.
+  function cfgFromHash() {
+    try {
+      var p = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      var u = p.get('u'), k = p.get('k');
+      return u && k ? { url: u, key: k } : null;
+    } catch (e) { return null; }
+  }
   function getCfg() {
+    var h = cfgFromHash();
+    if (h) { try { localStorage.setItem(LS_KEY, JSON.stringify(h)); } catch (e) {} return h; }
     try { var c = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); return c && c.url && c.key ? c : null; }
     catch (e) { return null; }
   }
@@ -257,6 +275,7 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
   });
   $('cfg-forget').addEventListener('click', function () {
     localStorage.removeItem(LS_KEY);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     clearData();
     $('cfg-url').value = '';
     $('cfg-key').value = '';
