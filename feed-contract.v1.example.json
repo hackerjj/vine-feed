@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "publishedAt": "2026-12-19T19:00:00.000Z",
+  "scriptVersion": "4.10.0",
+  "monitorActive": true,
+  "counts": { "current": 3, "gone": 2 },
+  "products": [
+    {
+      "asin": "B0EXAMPLE01",
+      "title": "Lámpara LED de escritorio con carga inalámbrica",
+      "price": "$489.00",
+      "priceNum": 489,
+      "queue": "encore",
+      "firstSeenAt": "2026-12-19T18:57:10.000Z",
+      "radarScore": 82,
+      "searchUrl": "https://www.amazon.com.mx/vine/vine-items?search=L%C3%A1mpara%20LED%20de%20escritorio"
+    },
+    {
+      "asin": "B0EXAMPLE02",
+      "title": "Juego de 12 contenedores herméticos para cocina",
+      "price": "$259.00",
+      "priceNum": 259,
+      "queue": "potluck",
+      "firstSeenAt": "2026-12-19T18:52:40.000Z",
+      "radarScore": 64,
+      "searchUrl": "https://www.amazon.com.mx/vine/vine-items?search=Juego%20de%2012%20contenedores"
+    },
+    {
+      "asin": "B0EXAMPLE03",
+      "title": "Audífonos inalámbricos con cancelación de ruido",
+      "price": "$1,199.00",
+      "priceNum": 1199,
+      "queue": "last_chance",
+      "firstSeenAt": "2026-12-19T18:59:30.000Z",
+      "radarScore": 55,
+      "searchUrl": "https://www.amazon.com.mx/vine/vine-items?search=Aud%C3%ADfonos%20inal%C3%A1mbricos%20con"
+    }
+  ],
+  "gone": [
+    {
+      "asin": "B0EXAMPLE04",
+      "title": "Organizador de baño de 3 niveles",
+      "price": "$329.00",
+      "priceNum": 329,
+      "queue": "encore",
+      "firstSeenAt": "2026-12-19T18:40:00.000Z",
+      "goneAt": "2026-12-19T18:40:45.000Z",
+      "goneApprox": false,
+      "lastedMs": 45000
+    },
+    {
+      "asin": "B0EXAMPLE05",
+      "title": "Set de brochas de maquillaje",
+      "price": "$199.00",
+      "priceNum": 199,
+      "queue": "potluck",
+      "firstSeenAt": "2026-12-19T18:30:00.000Z",
+      "goneAt": "2026-12-19T18:36:00.000Z",
+      "goneApprox": true,
+      "lastedMs": null
+    }
+  ]
+}

@@ -8,7 +8,8 @@
 <style>
 :root{--bg:#0f1115;--card:#1a1d24;--ink:#e8eaee;--muted:#8b93a1;--green:#1fa463;--red:#d64545;--line:#2a2e38;--accent:#f0a030}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:12px 12px 70px;max-width:640px;margin-inline:auto}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:12px 12px 70px;max-width:1200px;margin-inline:auto}
 .ico{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;margin-right:4px}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 h1{font-size:18px;margin:0}
@@ -26,14 +27,7 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);bac
 .msg{color:var(--muted);padding:14px;text-align:center}
 .msg.err{color:var(--red)}
 .counts{color:var(--muted);font-size:13px;margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}
-.card h3{font-size:15px;margin:0 0 4px}
 .meta{color:var(--muted);font-size:13px}
-.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;margin-left:4px}
-.card .row{justify-content:space-between;margin-top:8px}
-a.pedir{background:var(--green);color:#fff;text-decoration:none;border-radius:8px;padding:8px 18px;font-weight:600}
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:600;padding:8px 0}
 .ver{display:block;margin:20px auto 0;background:none;border:0;color:#7d8590;font:10px ui-monospace,Menlo,monospace;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
 .ver:hover{color:var(--ink)}
 .vh-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
@@ -53,6 +47,56 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
 .vh-entry li{display:flex;gap:6px;font-size:14px;margin:4px 0}
 .vh-chk{width:14px;height:14px;flex:none;margin-top:3px;color:var(--green)}
 .vh-foot{padding:10px 14px;border-top:1px solid var(--line);text-align:right}
+
+html{overflow-x:hidden}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;min-width:0}
+.stat b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:11px;color:var(--muted)}
+.strip-wrap{margin:0 0 10px}
+.strip-wrap h2{font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 150px;background:var(--card);border:1px solid #5b4a8a;border-radius:8px;padding:6px;cursor:pointer;color:var(--ink);text-align:left;font:inherit;display:flex;gap:6px;align-items:center;min-width:0}
+.chip img,.chip .nophoto{width:40px;height:40px;flex:none}
+.chip .t{font-size:11px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0}
+.chip .p{font-size:12px;font-weight:700;color:var(--green)}
+.tabs{display:flex;gap:6px;margin:0 0 10px}
+.tab{flex:1;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;cursor:pointer}
+.tab.on{color:#fff;border-color:var(--green);background:rgba(31,164,99,.2)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+.controls .full{grid-column:1/-1}
+select,.controls input[type=search]{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;min-width:0}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);margin:0}
+.chk input{width:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;content-visibility:auto;contain-intrinsic-size:auto 150px}
+.card.new{border-left:3px solid var(--green)}
+.card.live{border-left:3px solid var(--green)}
+.card.gone{border-left:3px solid var(--red)}
+.card img,.nophoto{width:64px;height:64px;object-fit:contain;background:#262a33;border-radius:6px;display:block}
+.nophoto{display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.nophoto svg{width:28px;height:28px}
+.info{min-width:0}
+.card h3{font-size:14px;margin:0 0 3px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.price{color:var(--green);font-weight:700;font-size:15px}
+.price.high{color:var(--accent)}
+.tag{display:inline-block;border-radius:5px;padding:0 5px;font-size:11px;font-weight:600;margin-right:3px}
+.tag-new{background:rgba(31,164,99,.2);color:#3fd08a}
+.tag-top{background:rgba(240,160,48,.2);color:var(--accent)}
+.tag-radar{background:rgba(139,92,246,.2);color:#c4b5fd}
+.tag-q{background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.rating{color:#d29922}
+.reason{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.actions a,.actions button{flex:1 1 0;min-width:64px;text-align:center;text-decoration:none;font-size:13px;border-radius:8px;padding:8px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.actions a.pedir{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.actions .fav.on{color:var(--accent);border-color:var(--accent)}
+.more{display:block;margin:12px auto;min-width:200px}
+.sum{color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0 10px}
+.sum b{color:var(--ink)}
+.small{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -67,7 +111,6 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     </button>
   </div>
 </header>
-
 <section id="settings" hidden>
   <strong>Ajustes</strong>
   <label for="cfg-url">URL del feed (Apps Script /exec)</label>
@@ -79,29 +122,88 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     <button class="btn danger" id="cfg-forget" type="button">Olvidar</button>
   </div>
 </section>
-
 <div id="status"></div>
-<div id="counts" class="counts"></div>
-<div id="products"></div>
-<details id="gone-wrap" hidden>
-  <summary>Se nos fueron</summary>
-  <div id="gone"></div>
-</details>
-
-<button class="ver" id="ver-btn" type="button" title="Ver historial de versiones">v1.0.1 — build 2026-12-20</button>
-
+<div id="main" hidden>
+  <div id="stats" class="stats"></div>
+  <div class="tabs">
+    <button class="tab on" id="tab-list" type="button">Productos</button>
+    <button class="tab" id="tab-gone" type="button">Se nos fueron</button>
+  </div>
+  <section id="view-list">
+    <div id="strip" class="strip-wrap" hidden></div>
+    <div class="controls">
+      <input class="full" id="f-search" type="search" placeholder="Buscar por título" autocomplete="off" aria-label="Buscar">
+      <select id="f-filter" aria-label="Filtro">
+        <option value="all" selected>Todos</option>
+        <option value="new">Sólo nuevos</option>
+        <option value="radar">Radar 55+</option>
+        <option value="favorites">Favoritos</option>
+        <option value="500">$500+</option>
+        <option value="1000">$1,000+</option>
+        <option value="2000">$2,000+</option>
+      </select>
+      <select id="f-sort" aria-label="Orden">
+        <option value="new" selected>Nuevos primero</option>
+        <option value="radar">Radar</option>
+        <option value="price">Precio mayor</option>
+        <option value="rating">Calificación</option>
+      </select>
+      <button class="btn full" id="btn-ign" type="button" hidden>Ignorados (0)</button>
+    </div>
+    <div id="shown" class="counts"></div>
+    <div id="products" class="grid"></div>
+    <button class="btn more" id="more-list" type="button" hidden>Mostrar más</button>
+    <div id="sent-list" aria-hidden="true"></div>
+  </section>
+  <section id="view-gone" hidden>
+    <div class="controls">
+      <select id="g-window" aria-label="Ventana">
+        <option value="12">Últimas 12 h</option>
+        <option value="24" selected>Últimas 24 h</option>
+        <option value="96">Últimos 4 días</option>
+      </select>
+      <select id="g-show" aria-label="Mostrar">
+        <option value="gone" selected>Sólo los que ya no están</option>
+        <option value="all">Todos los nuevos</option>
+      </select>
+      <select id="g-sort" aria-label="Orden">
+        <option value="newest" selected>Más nuevos primero</option>
+        <option value="gone">Se fueron más recientemente</option>
+        <option value="price">Precio mayor</option>
+        <option value="fastest">Duraron menos</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="g-exp"> Sólo $1,500+</label>
+    </div>
+    <div id="g-sum" class="sum"></div>
+    <div id="gone" class="grid"></div>
+    <button class="btn more" id="more-gone" type="button" hidden>Mostrar más</button>
+    <div id="sent-gone" aria-hidden="true"></div>
+  </section>
+</div>
+<button class="ver" id="ver-btn" type="button" title="Ver historial de versiones">v1.1.0 — build 2026-12-20</button>
 <div class="vh-backdrop" id="vh-backdrop" aria-hidden="true">
   <div class="vh-modal" role="dialog" aria-modal="true" aria-labelledby="vh-title">
     <div class="vh-head">
       <div>
         <h2 id="vh-title">Historial de versiones</h2>
-        <p>Versión actual 1.0.1 — 2026-12-20</p>
+        <p>Versión actual 1.1.0 — 2026-12-20</p>
       </div>
       <button class="vh-x" id="vh-x" type="button" aria-label="Cerrar">&times;</button>
     </div>
     <div class="vh-body">
       <div class="vh-entry">
-        <span class="vh-pill">v1.0.1</span><span class="vh-date">20 dic 2026 · 01:42</span><span class="vh-cur">actual</span>
+        <span class="vh-pill">v1.1.0</span><span class="vh-date">20 dic 2026 · 03:01</span><span class="vh-cur">actual</span>
+        <ul>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Mismo frontend que la consola de Vine Pro: todos los productos con foto, tira del radar, contadores, buscador, filtros, orden, etiquetas y motivos.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Botones Pedir, Ver, Guardar e Ignorar. Favoritos e ignorados se guardan en el celular.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Vista "Se nos fueron" con ventana de 12 h, 24 h o 4 días, resumen y duración típica.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Lee el feed nuevo (v2) y el viejo (v1). Pregunta con since y sólo repinta si algo cambió.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Lista en tandas de 60 con botón "Mostrar más" para que 900 productos no frenen el celular.</li>
+          <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>La hora de "detectado hace" usa el reloj del servidor, aunque la hora del celular esté desfasada.</li>
+        </ul>
+      </div>
+      <div class="vh-entry">
+        <span class="vh-pill">v1.0.1</span><span class="vh-date">20 dic 2026 · 01:42</span>
         <ul>
           <li><svg class="vh-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Link personal con la URL y la clave dentro del #: abre el feed sin escribir nada y en cualquier dispositivo.</li>
         </ul>
@@ -120,31 +222,42 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     <div class="vh-foot"><button class="btn" id="vh-close" type="button">Cerrar</button></div>
   </div>
 </div>
-
 <script>
 (function () {
   'use strict';
-  var LS_KEY = 'vine_feed_cfg';
+  var LS_KEY = 'vine_feed_cfg', LS_FAV = 'vine_feed_fav', LS_IGN = 'vine_feed_ign';
   var STALE_MS = 4 * 60 * 1000;
   var REFRESH_MS = 45 * 1000;
+  var BATCH = 60;
   var QUEUES = { encore: 'Vendimia', potluck: 'Para ti', last_chance: 'Última oportunidad' };
   var $ = function (id) { return document.getElementById(id); };
-  var loading = false;
-  var timer = null;
-
+  var loading = false, timer = null;
+  var clockOffset = 0;
+  var lastHash = null;
+  var model = null;          // { items, gone, counts, radarMin, soundMin, live }
+  var shown = { list: BATCH, gone: BATCH };
+  var tab = 'list', showIgnored = false;
+  var favSet = readSet(LS_FAV), ignSet = readSet(LS_IGN);
   var ICON_WARN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
   var ICON_OK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>';
+  var ICON_PHOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>';
+  var NOPHOTO = '<span class="nophoto" title="Sin foto">' + ICON_PHOTO + '</span>';
 
+  function readSet(k) { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return new Set(); } }
+  function saveSet(k, s) { try { localStorage.setItem(k, JSON.stringify(Array.from(s))); } catch (e) {} }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function nowC() { return Date.now() + clockOffset; }
   function toMs(v) {
-    if (v == null) return NaN;
+    if (v == null || v === '') return 0;
     if (typeof v === 'number') return v;
     var n = Number(v);
-    return isFinite(n) && String(v).trim() !== '' ? n : Date.parse(v);
+    if (isFinite(n)) return n;
+    var d = Date.parse(v);
+    return isFinite(d) ? d : 0;
   }
   function fmtDur(ms) {
     if (!isFinite(ms) || ms < 0) return 'un momento';
@@ -156,9 +269,34 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     if (h < 24) return h + ' h ' + (m % 60) + ' min';
     return Math.floor(h / 24) + ' d';
   }
+  function fmtPrice(n) { return n > 0 ? '$' + Math.round(n).toLocaleString('es-MX') : 'Precio no consultado'; }
+  function fmtTime(ms) {
+    try { return new Date(ms).toLocaleString('es-MX', { weekday: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  // Igual que vineSearchUrl de la consola (NFC, letras y números, 4 palabras).
+  function searchUrl(title) {
+    var words = String(title || '').normalize('NFC').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 4).join(' ');
+    return 'https://www.amazon.com.mx/vine/vine-items?search=' + encodeURIComponent(words);
+  }
+  function imgUrl(v) {
+    if (!v) return '';
+    return /^https?:/i.test(v) ? v : 'https://m.media-amazon.com/images/I/' + v + '._SS210_.jpg';
+  }
+  function imgHtml(url, cls) {
+    return url ? '<img class="' + (cls || '') + '" src="' + esc(url) + '" alt="" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : NOPHOTO;
+  }
+  // Foto rota: se cambia por el bloque "Sin foto" (el evento error no burbujea, se captura).
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.parentNode && !t.classList.contains('vh-img')) {
+      var s = document.createElement('span');
+      s.innerHTML = NOPHOTO;
+      t.parentNode.replaceChild(s.firstChild, t);
+    }
+  }, true);
+
   // Link personal: https://.../vine-feed/#u=<URL>&k=<CLAVE>. La parte del # no se
-  // manda a ningún servidor. Con ese link el feed abre sin escribir nada, en
-  // cualquier dispositivo. Se conserva en la barra para que el link siga sirviendo.
+  // manda a ningún servidor.
   function cfgFromHash() {
     try {
       var p = new URLSearchParams((location.hash || '').replace(/^#/, ''));
@@ -184,91 +322,355 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     }
   }
   function clearData() {
-    $('counts').textContent = '';
+    model = null; lastHash = null;
+    $('main').hidden = true;
     $('products').innerHTML = '';
     $('gone').innerHTML = '';
-    $('gone-wrap').hidden = true;
+    $('strip').innerHTML = '';
+    $('shown').textContent = '';
   }
 
-  function render(feed, serverTime) {
-    var now = Date.now();
-    var pub = Date.parse(feed.publishedAt);
-    var age = now - pub;
-    var html = '';
-    if (!isFinite(age) || age > STALE_MS) {
-      html = ICON_WARN + 'Sin actualización reciente — el monitor puede estar detenido o la Mac apagada (último dato hace ' + fmtDur(age) + ')';
-      if (feed.monitorActive === false) html += '<br>El monitor reportó que estaba detenido.';
-      setStatus(html, 'badge bad');
+  // ---- Normalizador v1/v2 a un modelo común ----
+  function normalize(feed) {
+    var pubMs = toMs(feed.publishedAt);
+    var items = [], gone = [], radarMin = 55, soundMin = 1500, counts = feed.counts || {};
+    if (feed.v === 2 && feed.p) {
+      var q = feed.q || [], rs = feed.rs || [];
+      radarMin = (feed.cfg && feed.cfg.radarMin) || 55;
+      soundMin = (feed.cfg && feed.cfg.soundMin) || 1500;
+      feed.p.forEach(function (r) {
+        var title = r[1] || '';
+        items.push({
+          asin: r[0], title: title, img: imgUrl(r[2]), priceNum: Number(r[3]) || 0,
+          queue: q[r[4]] || '', firstSeen: (Number(r[5]) || 0) * 1000, radar: Number(r[6]) || 0,
+          rating: (Number(r[7]) || 0) / 10, reviews: Number(r[8]) || 0, isNew: !!((Number(r[9]) || 0) & 1),
+          run: Number(r[10]) || 0, reasons: (r[11] || []).map(function (i) { return rs[i]; }).filter(Boolean),
+          url: searchUrl(title)
+        });
+      });
+      (feed.g || []).forEach(function (r) {
+        gone.push({
+          asin: r[0], title: r[1] || '', img: imgUrl(r[2]), priceNum: Number(r[3]) || 0, queue: q[r[4]] || '',
+          firstSeen: (Number(r[5]) || 0) * 1000, goneAt: (Number(r[6]) || 0) * 1000, approx: !!r[7]
+        });
+      });
     } else {
-      html = ICON_OK + 'Actualizado hace ' + fmtDur(age);
-      if (feed.monitorActive === false) {
-        setStatus(ICON_WARN + 'El monitor reportó que está detenido (último dato hace ' + fmtDur(age) + ')', 'badge bad');
-      } else {
-        setStatus(html, 'badge ok');
-      }
+      (feed.products || []).forEach(function (p) {
+        var fs = toMs(p.firstSeenAt);
+        var pn = Number(p.priceNum);
+        if (!isFinite(pn) || pn <= 0) pn = Number(String(p.price || '').replace(/[^0-9.]/g, '')) || 0;
+        items.push({
+          asin: p.asin || p.title, title: p.title || '', img: imgUrl(p.img), priceNum: pn, queue: p.queue || '',
+          firstSeen: fs, radar: Number(p.radarScore) || 0, rating: Number(p.rating) || 0, reviews: Number(p.reviewCount) || 0,
+          isNew: p.isNew != null ? !!p.isNew : (fs > 0 && pubMs > 0 && pubMs - fs < 60 * 60 * 1000),
+          run: 0, reasons: p.radarReasons || [], url: p.searchUrl || searchUrl(p.title)
+        });
+      });
+      (feed.gone || []).forEach(function (g) {
+        var pn = Number(g.priceNum) || 0;
+        gone.push({
+          asin: g.asin || g.title, title: g.title || '', img: imgUrl(g.img), priceNum: pn, queue: g.queue || '',
+          firstSeen: toMs(g.firstSeenAt), goneAt: toMs(g.goneAt), approx: !!g.goneApprox || g.lastedMs == null
+        });
+      });
     }
-    var c = feed.counts || {};
-    $('counts').textContent = 'Actuales: ' + (c.current != null ? c.current : (feed.products || []).length) +
-      ' · Se fueron: ' + (c.gone != null ? c.gone : (feed.gone || []).length);
-
-    var prods = feed.products || [];
-    $('products').innerHTML = prods.length ? prods.map(function (p) {
-      var q = QUEUES[p.queue] || p.queue || '';
-      var seen = toMs(p.firstSeenAt);
-      var price = p.price != null && p.price !== '' ? esc(p.price) : (p.priceNum != null ? '$' + esc(p.priceNum) : '');
-      return '<div class="card"><h3>' + esc(p.title) + '</h3>' +
-        '<div class="meta">' + price + ' MXN' + (q ? '<span class="tag">' + esc(q) + '</span>' : '') +
-        ' · detectado hace ' + fmtDur(now - seen) + '</div>' +
-        '<div class="row"><span></span><a class="pedir" target="_blank" rel="noopener" href="' + esc(p.searchUrl) + '">Pedir</a></div></div>';
-    }).join('') : '<div class="msg">No hay productos actuales.</div>';
-
-    var gone = feed.gone || [];
-    $('gone-wrap').hidden = !gone.length;
-    $('gone').innerHTML = gone.map(function (g) {
-      var q = QUEUES[g.queue] || g.queue || '';
-      var dur = g.goneApprox ? 'ya no estaba al revisar' : (g.lastedMs != null ? 'duró ~' + fmtDur(g.lastedMs) : 'ya no estaba al revisar');
-      var price = g.price != null && g.price !== '' ? esc(g.price) : (g.priceNum != null ? '$' + esc(g.priceNum) : '');
-      return '<div class="card"><h3>' + esc(g.title) + '</h3><div class="meta">' + price + ' MXN' +
-        (q ? '<span class="tag">' + esc(q) + '</span>' : '') + ' · ' + dur + '</div></div>';
-    }).join('');
+    return { items: items, gone: gone, counts: counts, radarMin: radarMin, soundMin: soundMin };
   }
 
+  // ---- Estado en vivo y frescura ----
+  function renderStatus() {
+    if (!model) return;
+    var pub = toMs(model.live.publishedAt);
+    var age = nowC() - pub;
+    if (!isFinite(age) || !pub || age > STALE_MS) {
+      var html = ICON_WARN + 'Sin actualización reciente — el monitor puede estar detenido o la Mac apagada (último dato hace ' + fmtDur(age) + ')';
+      if (model.live.monitorActive === false) html += '<br>El monitor reportó que estaba detenido.';
+      setStatus(html, 'badge bad');
+    } else if (model.live.monitorActive === false) {
+      setStatus(ICON_WARN + 'El monitor reportó que está detenido (último dato hace ' + fmtDur(age) + ')', 'badge bad');
+    } else {
+      setStatus(ICON_OK + 'Actualizado hace ' + fmtDur(age), 'badge ok');
+    }
+  }
+
+  // ---- Lista de productos ----
+  function visibleItems() {
+    var query = $('f-search').value.trim().toLowerCase();
+    var filter = $('f-filter').value, sort = $('f-sort').value;
+    var radarMin = model.radarMin;
+    var list = model.items.filter(function (it) {
+      if (showIgnored ? !ignSet.has(it.asin) : ignSet.has(it.asin)) return false;
+      if (query && it.title.toLowerCase().indexOf(query) < 0) return false;
+      if (filter === 'new') return it.isNew;
+      if (filter === 'favorites') return favSet.has(it.asin);
+      if (filter === 'radar') return it.radar >= radarMin;
+      if (filter !== 'all') return it.priceNum >= Number(filter);
+      return true;
+    });
+    if (sort === 'price') list.sort(function (a, b) { return b.priceNum - a.priceNum; });
+    else if (sort === 'rating') list.sort(function (a, b) { return b.rating - a.rating || b.reviews - a.reviews; });
+    else if (sort === 'new') list.sort(function (a, b) {
+      if (Number(b.isNew) !== Number(a.isNew)) return Number(b.isNew) - Number(a.isNew);
+      if (b.run !== a.run) return b.run - a.run;
+      if (b.firstSeen !== a.firstSeen) return b.firstSeen - a.firstSeen;
+      return b.radar - a.radar;
+    });
+    else list.sort(function (a, b) { return b.radar - a.radar || b.priceNum - a.priceNum; });
+    return list;
+  }
+  function ageText(it) {
+    if (!it.firstSeen) return '';
+    var age = nowC() - it.firstSeen;
+    if (it.isNew || age < 24 * 3600 * 1000) return 'Detectado hace ' + fmtDur(age);
+    return 'En la lista desde hace ' + fmtDur(age);
+  }
+  function cardHtml(it) {
+    var fav = favSet.has(it.asin), ign = ignSet.has(it.asin);
+    var q = QUEUES[it.queue] || it.queue || '';
+    var tags = (it.isNew ? '<span class="tag tag-new">NUEVO</span>' : '') +
+      (it.radar >= model.radarMin ? '<span class="tag tag-radar">RADAR ' + it.radar + '</span>' : '') +
+      (it.priceNum >= 1000 ? '<span class="tag tag-top">TOP</span>' : '') +
+      (q ? '<span class="tag tag-q">' + esc(q) + '</span>' : '');
+    var rating = it.rating ? '<span class="rating">' + it.rating.toFixed(1) + '/5 (' + it.reviews + ')</span>' : '';
+    var reasons = it.reasons.length ? esc(it.reasons.join(' · ')) : 'Sin datos suficientes';
+    var age = ageText(it);
+    return '<div class="card' + (it.isNew ? ' new' : '') + '" data-asin="' + esc(it.asin) + '">' + imgHtml(it.img) +
+      '<div class="info"><h3 title="' + esc(it.title) + '">' + esc(it.title) + '</h3>' +
+      '<div class="meta"><span class="price' + (it.priceNum >= 1000 ? ' high' : '') + '">' + fmtPrice(it.priceNum) + '</span> ' + tags + ' ' + rating + '</div>' +
+      '<span class="reason">' + reasons + '</span>' + (age ? '<span class="reason">' + esc(age) + '</span>' : '') + '</div>' +
+      '<div class="actions"><a class="pedir" target="_blank" rel="noopener" href="' + esc(it.url) + '">Pedir</a>' +
+      '<a class="ver-link" target="_blank" rel="noopener" href="https://www.amazon.com.mx/dp/' + encodeURIComponent(it.asin) + '">Ver</a>' +
+      '<button class="fav' + (fav ? ' on' : '') + '" type="button" data-act="fav">' + (fav ? 'Favorito' : 'Guardar') + '</button>' +
+      '<button type="button" data-act="ign">' + (ign ? 'Mostrar' : 'Ignorar') + '</button></div></div>';
+  }
+  var cur = { list: [], gone: [] };
+  function paint(which) {
+    var host = which === 'list' ? $('products') : $('gone');
+    var more = which === 'list' ? $('more-list') : $('more-gone');
+    var items = cur[which];
+    var n = Math.min(shown[which], items.length);
+    var fn = which === 'list' ? cardHtml : goneCard;
+    host.innerHTML = items.slice(0, n).map(fn).join('') || '<div class="msg">' + (which === 'list' ? 'No hay productos con estos filtros.' : 'Nada en este periodo con estos filtros.') + '</div>';
+    more.hidden = n >= items.length;
+    more.textContent = 'Mostrar más (' + (items.length - n) + ' restantes)';
+  }
+  function appendBatch(which) {
+    var items = cur[which];
+    var from = Math.min(shown[which], items.length);
+    if (from >= items.length) return;
+    var to = Math.min(from + BATCH, items.length);
+    var host = which === 'list' ? $('products') : $('gone');
+    var fn = which === 'list' ? cardHtml : goneCard;
+    host.insertAdjacentHTML('beforeend', items.slice(from, to).map(fn).join(''));
+    shown[which] = to;
+    var more = which === 'list' ? $('more-list') : $('more-gone');
+    more.hidden = to >= items.length;
+    more.textContent = 'Mostrar más (' + (items.length - to) + ' restantes)';
+  }
+  var io = null;
+  function setupObserver() {
+    if (!('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) appendBatch(e.target.id === 'sent-list' ? 'list' : 'gone');
+      });
+    }, { rootMargin: '600px' });
+    io.observe($('sent-list'));
+    io.observe($('sent-gone'));
+  }
+  function renderStats() {
+    var m = model, top = 0;
+    m.items.forEach(function (i) { if (i.priceNum > top) top = i.priceNum; });
+    var cells = [
+      [m.counts.current != null ? m.counts.current : m.items.length, 'Total'],
+      [m.items.filter(function (i) { return i.isNew; }).length, 'Nuevos'],
+      [m.items.filter(function (i) { return i.radar >= m.radarMin; }).length, 'Radar'],
+      [m.items.filter(function (i) { return favSet.has(i.asin); }).length, 'Favoritos'],
+      [top ? '$' + Math.round(top).toLocaleString('es-MX') : '-', 'Mayor precio']
+    ];
+    $('stats').innerHTML = cells.map(function (c) { return '<div class="stat"><b>' + esc(c[0]) + '</b><span>' + c[1] + '</span></div>'; }).join('');
+    $('f-filter').options[2].textContent = 'Radar ' + m.radarMin + '+';
+    var ni = m.items.filter(function (i) { return ignSet.has(i.asin); }).length;
+    var b = $('btn-ign');
+    b.hidden = !ni && !showIgnored;
+    b.textContent = showIgnored ? 'Volver a la lista (ignorados: ' + ni + ')' : 'Ignorados (' + ni + ')';
+  }
+  function renderStrip() {
+    var m = model;
+    var top = m.items.filter(function (i) { return i.radar >= m.radarMin && !ignSet.has(i.asin); })
+      .sort(function (a, b) { return b.radar - a.radar || b.priceNum - a.priceNum; }).slice(0, 8);
+    var el = $('strip');
+    el.hidden = !top.length;
+    el.innerHTML = top.length ? '<h2>Radar: lo mejor ahora</h2><div class="strip">' + top.map(function (i) {
+      return '<button class="chip" type="button" data-radar="1">' + imgHtml(i.img) + '<span class="t">' + esc(i.title) +
+        '<br><span class="p">' + fmtPrice(i.priceNum) + '</span> · R' + i.radar + '</span></button>';
+    }).join('') + '</div>' : '';
+    // Las miniaturas de la tira miden 40 px
+    Array.prototype.forEach.call(el.querySelectorAll('img'), function (im) { im.width = 40; im.height = 40; });
+  }
+  function renderList(resetShown) {
+    if (!model) return;
+    if (resetShown) shown.list = BATCH;
+    cur.list = visibleItems();
+    renderStats();
+    renderStrip();
+    var total = model.items.length;
+    var txt = 'Mostrando ' + cur.list.length + ' de ' + total;
+    var c = model.counts;
+    if (c.published != null && c.current != null && c.published < c.current) txt += ' (el feed publica ' + c.published + ' de ' + c.current + ' actuales)';
+    $('shown').textContent = txt;
+    paint('list');
+  }
+
+  // ---- Se nos fueron ----
+  function goneCard(e) {
+    var st;
+    if (!e.goneAt) st = '<b>Sigue disponible</b>';
+    else if (e.approx) st = 'Ya no estaba al revisar: <b>' + fmtTime(e.goneAt) + '</b> (duración aproximada, hora exacta desconocida)';
+    else st = 'Se fue: <b>' + fmtTime(e.goneAt) + '</b> · duró ~<b>' + fmtDur(e.goneAt - e.firstSeen) + '</b>';
+    var q = QUEUES[e.queue] || e.queue || '';
+    return '<div class="card ' + (e.goneAt ? 'gone' : 'live') + '" data-asin="' + esc(e.asin) + '">' + imgHtml(e.img) +
+      '<div class="info"><h3 title="' + esc(e.title) + '">' + esc(e.title) + '</h3>' +
+      '<div class="meta"><span class="price">' + fmtPrice(e.priceNum) + '</span>' + (q ? ' <span class="tag tag-q">' + esc(q) + '</span>' : '') + '</div>' +
+      '<span class="reason">Apareció: ' + (e.firstSeen ? fmtTime(e.firstSeen) : 'hora desconocida') + '</span>' +
+      '<span class="reason">' + st + '</span></div>' +
+      '<div class="actions"><a class="ver-link" target="_blank" rel="noopener" href="https://www.amazon.com.mx/dp/' + encodeURIComponent(e.asin) + '">Ver producto</a></div></div>';
+  }
+  function renderGone(resetShown) {
+    if (!model) return;
+    if (resetShown) shown.gone = BATCH;
+    var hours = Number($('g-window').value), show = $('g-show').value, exp = $('g-exp').checked, sortBy = $('g-sort').value;
+    var since = nowC() - hours * 3600 * 1000;
+    var goneAsins = {};
+    model.gone.forEach(function (g) { goneAsins[g.asin] = 1; });
+    var pool = model.gone.slice();
+    model.items.forEach(function (i) {
+      if (!goneAsins[i.asin]) pool.push({ asin: i.asin, title: i.title, img: i.img, priceNum: i.priceNum, queue: i.queue, firstSeen: i.firstSeen, goneAt: 0, approx: false });
+    });
+    var all = pool.filter(function (e) { return e.firstSeen >= since; })
+      .filter(function (e) { return !exp || e.priceNum >= model.soundMin; });
+    var gone = all.filter(function (e) { return e.goneAt; });
+    var byNewest = function (a, b) { return b.firstSeen - a.firstSeen; };
+    var lastedOf = function (e) { return e.goneAt && !e.approx ? e.goneAt - e.firstSeen : Infinity; };
+    var sorters = {
+      newest: byNewest,
+      gone: function (a, b) { return (b.goneAt - a.goneAt) || byNewest(a, b); },
+      price: function (a, b) { return (b.priceNum - a.priceNum) || byNewest(a, b); },
+      fastest: function (a, b) { var x = lastedOf(a), y = lastedOf(b); return x === y ? byNewest(a, b) : (x < y ? -1 : 1); }
+    };
+    cur.gone = (show === 'gone' ? gone : all).slice().sort(sorters[sortBy] || byNewest);
+    var lasted = gone.filter(function (e) { return !e.approx; }).map(function (e) { return e.goneAt - e.firstSeen; }).sort(function (a, b) { return a - b; });
+    var median = lasted.length ? lasted[Math.floor(lasted.length / 2)] : 0;
+    var under20 = lasted.filter(function (ms) { return ms <= 20000; }).length;
+    var pricey = gone.filter(function (e) { return e.priceNum >= model.soundMin; }).length;
+    var periodo = hours === 96 ? 'los últimos 4 días' : 'las últimas ' + hours + ' h';
+    $('g-sum').innerHTML = all.length
+      ? 'En ' + periodo + ' aparecieron <b>' + all.length + '</b> productos nuevos y <b>' + gone.length + '</b> ya no están' +
+        (gone.length ? ' (' + pricey + ' de $1,500+). Duración típica: <b>' + (lasted.length ? fmtDur(median) : 'sin medir') + '</b>. <b>' + under20 + '</b> duraron 20 s o menos.' : '.') +
+        '<br><span class="small">La duración exacta sólo se mide cuando el monitor revisa cada pocos segundos. Si no, es aproximada.</span>'
+      : 'Todavía no hay productos nuevos registrados en este periodo.';
+    paint('gone');
+  }
+
+  // ---- Carga ----
+  function applyFeed(data) {
+    var feed = data.feed;
+    var hash = data.hash || ('p' + (feed.publishedAt || ''));
+    var live = data.live || { publishedAt: feed.publishedAt, monitorActive: feed.monitorActive };
+    if (data.serverTime) { var st = Date.parse(data.serverTime); if (isFinite(st)) clockOffset = st - Date.now(); }
+    if (model && lastHash === hash) {
+      model.live = live; renderStatus(); return;
+    }
+    var m = normalize(feed);
+    m.live = live;
+    model = m; lastHash = data.hash ? hash : null;
+    $('main').hidden = false;
+    renderStatus();
+    renderList(false);
+    renderGone(false);
+  }
   async function load() {
     var cfg = getCfg();
     if (!cfg) { showSettings(true); return; }
     if (loading) return;
     loading = true;
     try {
-      var res = await fetch(cfg.url + (cfg.url.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(cfg.key));
+      var url = cfg.url + (cfg.url.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(cfg.key) +
+        (model && lastHash ? '&since=' + encodeURIComponent(lastHash) : '');
+      var res = await fetch(url);
       var data = await res.json();
-      if (!data || data.ok === false) {
+      if (data && data.serverTime) { var st = Date.parse(data.serverTime); if (isFinite(st)) clockOffset = st - Date.now(); }
+      if (data && data.ok === false && data.error === 'inconsistent') {
+        // lectura a medias: se conserva lo ya pintado
+        if (!model) setStatus(ICON_WARN + 'El feed se estaba actualizando, intenta de nuevo en unos segundos', 'badge bad');
+      } else if (!data || data.ok === false) {
         clearData();
         setStatus(ICON_WARN + (data && data.error === 'forbidden' ? 'Acceso denegado: revisa la clave de lectura' : 'No se pudo leer el feed'), 'badge bad');
+      } else if (data.unchanged && model) {
+        if (data.live) model.live = data.live;
+        renderStatus();
       } else if (!data.feed) {
         clearData();
         setStatus('Aún no hay datos publicados', 'msg');
       } else {
-        render(data.feed, data.serverTime);
+        applyFeed(data);
       }
     } catch (e) {
-      clearData();
-      setStatus(ICON_WARN + 'No se pudo contactar el feed (revisa la URL o tu conexión)', 'badge bad');
+      if (model) { renderStatus(); }
+      else { clearData(); setStatus(ICON_WARN + 'No se pudo contactar el feed (revisa la URL o tu conexión)', 'badge bad'); }
     } finally {
       loading = false;
     }
   }
-
   function startTimer() {
     if (timer) clearInterval(timer);
     timer = setInterval(load, REFRESH_MS);
   }
+  function setTab(t) {
+    tab = t;
+    $('tab-list').classList.toggle('on', t === 'list');
+    $('tab-gone').classList.toggle('on', t === 'gone');
+    $('view-list').hidden = t !== 'list';
+    $('view-gone').hidden = t !== 'gone';
+  }
 
+  $('tab-list').addEventListener('click', function () { setTab('list'); });
+  $('tab-gone').addEventListener('click', function () { setTab('gone'); renderGone(false); });
+  ['f-filter', 'f-sort'].forEach(function (id) { $(id).addEventListener('change', function () { renderList(true); }); });
+  $('f-search').addEventListener('input', function () { renderList(true); });
+  ['g-window', 'g-show', 'g-sort', 'g-exp'].forEach(function (id) { $(id).addEventListener('change', function () { renderGone(true); }); });
+  $('btn-ign').addEventListener('click', function () { showIgnored = !showIgnored; renderList(true); });
+  $('more-list').addEventListener('click', function () { appendBatch('list'); });
+  $('more-gone').addEventListener('click', function () { appendBatch('gone'); });
+  $('strip').addEventListener('click', function (e) {
+    if (!e.target.closest('[data-radar]')) return;
+    $('f-filter').value = 'radar'; $('f-sort').value = 'radar'; $('f-search').value = '';
+    showIgnored = false;
+    renderList(true);
+    $('products').scrollIntoView({ block: 'start' });
+  });
+  $('products').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var card = b.closest('.card'), asin = card.getAttribute('data-asin');
+    if (b.getAttribute('data-act') === 'fav') {
+      if (favSet.has(asin)) favSet.delete(asin); else favSet.add(asin);
+      saveSet(LS_FAV, favSet);
+      if ($('f-filter').value === 'favorites') renderList(false);
+      else { var on = favSet.has(asin); b.classList.toggle('on', on); b.textContent = on ? 'Favorito' : 'Guardar'; renderStats(); }
+    } else {
+      if (ignSet.has(asin)) ignSet.delete(asin); else ignSet.add(asin);
+      saveSet(LS_IGN, ignSet);
+      renderList(false);
+    }
+  });
   $('btn-gear').addEventListener('click', function () { showSettings($('settings').hidden); });
   $('btn-refresh').addEventListener('click', load);
   $('cfg-save').addEventListener('click', function () {
     var url = $('cfg-url').value.trim(), key = $('cfg-key').value.trim();
     if (!url || !key) { setStatus('Escribe la URL y la clave de lectura', 'msg err'); return; }
     localStorage.setItem(LS_KEY, JSON.stringify({ url: url, key: key }));
+    clearData();
     showSettings(false);
     setStatus('', '');
     load();
@@ -282,7 +684,6 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
     setStatus('Configuración borrada', 'msg');
     showSettings(true);
   });
-
   // Historial de versiones
   var backdrop = $('vh-backdrop'), verBtn = $('ver-btn');
   function openVh() { backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); $('vh-close').focus(); }
@@ -294,7 +695,8 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && backdrop.classList.contains('open')) closeVh();
   });
-
+  setupObserver();
+  setInterval(renderStatus, 30000);
   if (getCfg()) { load(); } else { showSettings(true); }
   startTimer();
 })();
